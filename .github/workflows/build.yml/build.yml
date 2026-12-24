@@ -1,0 +1,21 @@
+name: Build unsigned IPA
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: brew install xcodegen
+      - run: xcodegen generate
+      - run: |
+          xcodebuild -project PocketInterpreter.xcodeproj -scheme PocketInterpreter \
+            -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' \
+            -derivedDataPath build CODE_SIGNING_ALLOWED=NO build
+      - run: |
+          mkdir Payload
+          cp -R build/Build/Products/Release-iphoneos/PocketInterpreter.app Payload/
+          zip -qr PocketInterpreter.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PocketInterpreter-ipa
+          path: PocketInterpreter.ipa
