@@ -9,6 +9,7 @@ targets:
     platform: iOS
     sources: [App]
     info:
+      path: App/Info.plist
       properties:
         CFBundleDisplayName: Pocket Interpreter
         UILaunchScreen: {}

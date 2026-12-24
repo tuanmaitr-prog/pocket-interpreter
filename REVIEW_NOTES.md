@@ -4,7 +4,8 @@
 The project is a useful **audio-routing test prototype**, not a working translator. No Gemini/translation code is present. It has not yet been compiled or run on an iPhone, so no runtime behavior is verified.
 
 ## Changes made
-- Removed the `info.path: Generated/Info.plist` reference from `project.yml`. The referenced file and directory were absent from the archive; XcodeGen can generate the Info.plist from the declared `info.properties`. This avoids a likely project-generation failure.
+- `info.path: App/Info.plist` is set and a minimal source Info.plist is included. A spec without `info.path` produces `Decoding failed at "path": Nothing found`. The earlier `Generated/Info.plist` path was also valid: XcodeGen creates that file itself.
+- Project generation was tested on Linux with XcodeGen 2.44.1 and 2.45.4. Xcode compilation was not tested.
 - Corrected README wording about `dualRoute` and `multiRoute`: `dualRoute` is iOS 26.2+, while this project targets iOS 18; Apple's docs state `.multiRoute` clears A2DP, so a Liberty 5 A2DP route should not be expected in that configuration.
 
 ## Findings / limitations
@@ -30,3 +31,10 @@ The project is a useful **audio-routing test prototype**, not a working translat
 - Apple AVAudioSession `dualRoute`: https://developer.apple.com/documentation/avfaudio/avaudiosession/mode-swift.struct/dualroute
 - Apple AVAudioSession `multiRoute`: https://developer.apple.com/documentation/avfaudio/avaudiosession/category-swift.struct/multiroute
 - Apple `allowBluetoothA2DP`: https://developer.apple.com/documentation/avfaudio/avaudiosession/categoryoptions-swift.struct/allowbluetootha2dp
+
+## v4 follow-up review
+- Found a Swift type-shape issue in `play(_:channels:)`: the prior expression mapped each channel list into a nested array, while `AVAudioPlayer.channelAssignments` expects a flat array of channel descriptions. Changed it to assign the first channel as a one-element flat array.
+- This is a source-level correction only. No Apple SDK/Xcode environment was available here, so Swift compilation and physical-device behavior remain unverified.
+
+## v5 correction
+The "nested array" finding above is incorrect. `Optional.map { Array($0.prefix(1)) }` already produced a flat `[AVAudioSessionChannelDescription]?`. The two versions differ only for an empty channel list (`[]` before, `nil` now).

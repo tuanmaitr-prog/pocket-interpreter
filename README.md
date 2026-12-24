@@ -85,4 +85,3 @@ Then tap **Share report** and send it back.
 - If A2DP + built-in mic fails: use `.playback` (no mic) while speaking to the earbuds, then switch back to record.
 - If switching is too slow: show Spanish as large text for the other person, or keep the speaker route and show Vietnamese as text.
 - If you truly need both at once: an iPhone that runs iOS 26.2+ with dualRoute (test the Liberty 5 there too), or a second device.
-
