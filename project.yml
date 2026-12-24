@@ -1,0 +1,25 @@
+name: PocketInterpreter
+options:
+  bundleIdPrefix: com.example
+  deploymentTarget:
+    iOS: "18.0"
+targets:
+  PocketInterpreter:
+    type: application
+    platform: iOS
+    sources: [App]
+    info:
+      properties:
+        CFBundleDisplayName: Pocket Interpreter
+        UILaunchScreen: {}
+        NSMicrophoneUsageDescription: The microphone is used to test audio routes and hear speech to translate.
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.pocketinterpreter
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1"
+schemes:
+  PocketInterpreter:
+    build:
+      targets:
+        PocketInterpreter: all
