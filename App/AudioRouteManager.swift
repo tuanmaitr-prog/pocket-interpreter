@@ -171,7 +171,7 @@ final class AudioRouteManager: ObservableObject {
     private func play(_ data: Data, channels: [AVAudioSessionChannelDescription]? = nil) {
         do {
             let player = try AVAudioPlayer(data: data)
-            player.channelAssignments = channels.map { Array($0.prefix(1)) }
+            player.channelAssignments = channels?.first.map { [$0] }
             players.append(player)
             if !player.play() { add("Player did not start") }
         } catch { add("Playback error: \(error.localizedDescription)") }
